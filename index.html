@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+<meta charset="UTF-8">
+<title>Dear 黃小黑</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+@font-face {
+  font-family: 'Handwrite';
+  src: url('./jf-openhuninn-2.1.ttf') format('truetype');
+}
+
+body {
+  margin: 0;
+  font-family: 'Handwrite', cursive;
+  background: linear-gradient(180deg, #fff6eb, #ffffff);
+  color: #3a2f2f;
+  padding-top: 60px;
+}
+
+.card {
+  width: 92%;
+  max-width: 390px;
+  margin: 0 auto 60px;
+  border-radius: 26px;
+  padding: 54px 28px 60px;
+  box-shadow: 0 20px 40px rgba(0,0,0,0.15);
+  background: #fff;
+  text-align: center;
+  position: relative;
+}
+
+.anpanman {
+  width: 82px;
+  position: absolute;
+  top: -42px;
+  left: 50%;
+  transform: translateX(-50%);
+  animation: jump 1.2s infinite;
+}
+
+@keyframes jump {
+  0%,100% { transform: translateX(-50%) translateY(0); }
+  50% { transform: translateX(-50%) translateY(-6px); }
+}
+
+h2 {
+  font-size: 26px;
+  margin-bottom: 36px;
+}
+
+.section {
+  display: none;
+  font-size: 21px;
+  line-height: 1.9;
+  margin-bottom: 32px;
+  animation: fadeUp 0.8s forwards;
+}
+
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(12px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+button {
+  margin-top: 28px;
+  padding: 12px 26px;
+  font-size: 18px;
+  border-radius: 999px;
+  border: none;
+  background: #ffd2c2;
+  color: #3a2f2f;
+  font-family: 'Handwrite', cursive;
+  cursor: pointer;
+}
+
+.choice {
+  display: none;
+  margin-top: 36px;
+}
+
+.music-btn {
+  position: fixed;
+  top: 16px;
+  left: 16px;
+  z-index: 999;
+}
+
+/* 紀念畫面 */
+.celebrate {
+  display: none;
+  min-height: 100vh;
+  padding: 90px 24px 80px;
+  background: linear-gradient(180deg, #ffe4e1, #fff0f5);
+  overflow: hidden;
+}
+
+.celebrate-inner {
+  max-width: 390px;
+  margin: 0 auto;
+  text-align: center;
+}
+
+.celebrate p {
+  font-size: 22px;
+  line-height: 1.9;
+  margin: 18px 0;
+  opacity: 0;
+  animation: fadeIn 1.4s forwards;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* 影片 */
+.memory-video {
+  width: 100%;
+  max-width: 320px;
+  margin: 32px auto 0;
+  display: block;
+  border-radius: 18px;
+  box-shadow: 0 12px 24px rgba(0,0,0,0.18);
+}
+
+/* 愛心（絕對置中） */
+.heart-wrapper {
+  width: 100%;
+  display: flex;
+  justify-content: center;
+}
+
+.heart {
+  margin-top: 36px;
+  font-size: 72px;
+  color: #ff6b81;
+  animation: heartbeat 1.2s infinite;
+  opacity: 0;
+}
+
+@keyframes heartbeat {
+  0%,100% { transform: scale(1); }
+  50% { transform: scale(1.15); }
+}
+</style>
+</head>
+
+<body>
+
+<div class="music-btn">
+  <button id="musicBtn">🎵 播放音樂</button>
+</div>
+
+<audio id="bgm" loop>
+  <source src="M5000045Tg2r0WFyt3.mp3" type="audio/mpeg">
+</audio>
+
+<div class="card">
+  <img src="S__86638699.jpg" class="anpanman">
+  <h2>Dear 黃小黑</h2>
+
+  <div class="section">有時候，<br>緣分真的是一件很奇妙的事情。<br><br>剛認識你的時候，<br>我從來沒有想過，<br>後來的故事會走向現在這樣。</div>
+
+  <div class="section">很幸運，<br>在 2025 年的最後遇見你。<br><br>謝謝你讓我知道，<br>原來我是可以被寵著、被愛著的。<br>也謝謝你，這麼這麼地愛我。</div>
+
+  <div class="section">之前每一次你偷偷告白，<br>我都選擇拒絕你。<br><br>直到那一天，<br>我希望你可以平安回來。</div>
+
+  <div class="section">那一刻，<br>我才發現，<br>我是真的愛上你。<br><br>而你，<br>也真的走進我的心裡了。</div>
+
+  <div class="section">但因為是你，<br>所以我想再勇敢一次。<br>我不想再讓你等我了。</div>
+
+  <div class="section">小朋友，<br>我喜歡你。<br>你願意當我的女朋友嗎？</div>
+
+  <button id="nextBtn">往下閱讀</button>
+
+  <div class="choice">
+    <button class="agree">願意</button>
+    <button class="agree">願意</button>
+  </div>
+</div>
+
+<div class="celebrate" id="celebrate">
+  <div class="celebrate-inner">
+    <p>雖然跨年沒能一起看煙火，<br>但心永遠在一起</p>
+    <p>2026.01.01 新的開始</p>
+    <p>黃小黑跟廖小白在一起啦！</p>
+
+    <video class="memory-video" autoplay muted loop playsinline>
+      <source src="DMArBPoV.mp4" type="video/mp4">
+    </video>
+
+    <div class="heart-wrapper">
+      <div class="heart">❤️</div>
+    </div>
+  </div>
+</div>
+
+<script>
+const sections = document.querySelectorAll('.section');
+const nextBtn = document.getElementById('nextBtn');
+const choice = document.querySelector('.choice');
+let current = 0;
+sections[0].style.display = 'block';
+
+nextBtn.onclick = () => {
+  current++;
+  if (current < sections.length) sections[current].style.display = 'block';
+  if (current === sections.length - 1) {
+    nextBtn.style.display = 'none';
+    choice.style.display = 'block';
+  }
+};
+
+const music = document.getElementById('bgm');
+const musicBtn = document.getElementById('musicBtn');
+let playing = false;
+musicBtn.onclick = () => {
+  playing ? music.pause() : music.play();
+  musicBtn.textContent = playing ? '🎵 播放音樂' : '🎵 暫停音樂';
+  playing = !playing;
+};
+
+document.querySelectorAll('.agree').forEach(btn => {
+  btn.onclick = () => {
+    document.querySelector('.card').style.display = 'none';
+    const c = document.getElementById('celebrate');
+    c.style.display = 'block';
+
+    setTimeout(() => {
+      document.querySelector('.heart').style.opacity = '1';
+    }, 2000);
+  };
+});
+</script>
+
+</body>
+</html>
